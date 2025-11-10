@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { API_URL } from "../App"; // Import the base URL
+import { API_URL } from "../App";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -11,7 +11,6 @@ function Login() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError(null);
-
     const loginData = { email, password };
 
     try {
@@ -28,9 +27,6 @@ function Login() {
 
       const data = await response.json();
       localStorage.setItem("glimmerToken", data.token);
-
-      console.log("Login successful! Token saved.");
-      // Redirect to the discovery feed
       navigate("/feed");
     } catch (error) {
       console.error("Error during login:", error.message);
@@ -39,31 +35,45 @@ function Login() {
   };
 
   return (
-    <div style={{ maxWidth: "400px", margin: "50px auto" }}>
-      <form onSubmit={handleSubmit}>
-        <h2>Login</h2>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email"
-          required
-          style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
-        />
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Password"
-          required
-          style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
-        />
-        {error && <p style={{ color: "red" }}>{error}</p>}
-        <button type="submit" style={{ width: "100%", padding: "10px" }}>
+    <div className="auth-container">
+      <h2 className="auth-title">Welcome Back!</h2>
+      <form onSubmit={handleSubmit} className="auth-form">
+        <div className="form-group">
+          <label className="form-label" htmlFor="email">
+            Email
+          </label>
+          <input
+            id="email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+            required
+            className="form-input"
+          />
+        </div>
+        <div className="form-group">
+          <label className="form-label" htmlFor="password">
+            Password
+          </label>
+          <input
+            id="password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
+            required
+            className="form-input"
+          />
+        </div>
+
+        {error && <p className="error-message">{error}</p>}
+
+        <button type="submit" className="btn btn-primary">
           Login
         </button>
       </form>
-      <p style={{ textAlign: "center", marginTop: "15px" }}>
+      <p className="auth-switch">
         Don't have an account? <Link to="/register">Register</Link>
       </p>
     </div>

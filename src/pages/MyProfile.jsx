@@ -6,12 +6,10 @@ function MyProfile() {
   const [bio, setBio] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [message, setMessage] = useState(""); // For success message
+  const [message, setMessage] = useState("");
 
-  // Get the token once
   const token = localStorage.getItem("glimmerToken");
 
-  // 1. Fetch user data on load
   useEffect(() => {
     const fetchUserData = async () => {
       if (!token) {
@@ -19,7 +17,6 @@ function MyProfile() {
         setLoading(false);
         return;
       }
-
       try {
         const response = await fetch(`${API_URL}/api/users/me`, {
           headers: { Authorization: `Bearer ${token}` },
@@ -28,7 +25,6 @@ function MyProfile() {
 
         const userData = await response.json();
         setUser(userData);
-        // Set the bio from the loaded profile
         setBio(userData.profile?.bio || "");
       } catch (err) {
         setError(err.message);
@@ -39,7 +35,6 @@ function MyProfile() {
     fetchUserData();
   }, [token]);
 
-  // 2. Handle the bio update
   const handleSubmit = async (event) => {
     event.preventDefault();
     setMessage("");
@@ -52,49 +47,53 @@ function MyProfile() {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ bio: bio }), // DTO is { bio: "..." }
+        body: JSON.stringify({ bio: bio }),
       });
 
       if (!response.ok) throw new Error("Failed to update profile");
 
       const updatedProfile = await response.json();
-      setBio(updatedProfile.bio); // Update state with saved bio
+      setBio(updatedProfile.bio);
       setMessage("Profile updated successfully!");
     } catch (err) {
       setError(err.message);
     }
   };
 
-  if (loading) return <div>Loading profile...</div>;
-  if (error) return <div style={{ color: "red" }}>{error}</div>;
+  if (loading) return <div className="loading-message">Loading profile...</div>;
+  if (error) return <div className="error-message">{error}</div>;
   if (!user) return <div>User not found.</div>;
 
   return (
-    <div style={{ padding: "0 20px" }}>
+    <div>
       <h2>My Profile</h2>
-      <p>
-        <strong>Name:</strong> {user.firstName}
-      </p>
-      <p>
-        <strong>Email:</strong> {user.email}
-      </p>
+      <form onSubmit={handleSubmit} className="profile-form">
+        <h3>Hi, {user.firstName}!</h3>
+        <p>
+          <strong>Email:</strong> {user.email}
+        </p>
 
-      <form onSubmit={handleSubmit}>
-        <h3>Update Your Bio</h3>
-        <textarea
-          value={bio}
-          onChange={(e) => setBio(e.target.value)}
-          rows="4"
-          cols="50"
-          placeholder="Tell everyone about yourself..."
-          style={{ width: "100%", padding: "8px" }}
-        />
-        <br />
-        <button type="submit" style={{ marginTop: "10px", padding: "10px" }}>
+        <div className="form-group">
+          <label className="form-label" htmlFor="bio">
+            Your Bio
+          </label>
+          <textarea
+            id="bio"
+            value={bio}
+            onChange={(e) => setBio(e.target.value)}
+            rows="5"
+            placeholder="Tell everyone about yourself..."
+            className="form-input"
+          />
+        </div>
+
+        <button type="submit" className="btn btn-primary">
           Save Bio
         </button>
+
+        {message && <p className="success-message">{message}</p>}
+        {error && <p className="error-message">{error}</p>}
       </form>
-      {message && <p style={{ color: "green" }}>{message}</p>}
     </div>
   );
 }

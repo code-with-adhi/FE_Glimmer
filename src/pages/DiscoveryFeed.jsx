@@ -34,31 +34,28 @@ function DiscoveryFeed() {
     fetchFeed();
   }, []);
 
-  if (loading) return <div>Loading your feed...</div>;
-  if (error) return <div style={{ color: "red" }}>{error}</div>;
+  if (loading)
+    return <div className="loading-message">Loading your feed...</div>;
+  if (error) return <div className="error-message">{error}</div>;
 
   return (
-    <div style={{ padding: "0 20px" }}>
+    <div>
       <h2>Your Discovery Feed</h2>
       <div className="feed-list">
         {feed.length === 0 ? (
-          <p>No users found yet. Add some Top Picks!</p>
+          <p className="info-message">
+            No users found yet. Add some Top Picks to find matches!
+          </p>
         ) : (
           feed.map((item) => (
-            <div
-              key={item.user.id}
-              style={{
-                border: "1px solid #ccc",
-                margin: "10px",
-                padding: "10px",
-                borderRadius: "8px",
-              }}
-            >
+            <div key={item.user.id} className="user-card">
               <h3>{item.user.firstName}</h3>
-              <p>
+              <p className="compatibility-score">
                 Compatibility: <b>{item.compatibilityScore.toFixed(0)}%</b>
               </p>
-              <p>Bio: {item.user.profile?.bio || "No bio yet."}</p>
+              <p className="user-bio">
+                {item.user.profile?.bio || "No bio yet."}
+              </p>
             </div>
           ))
         )}

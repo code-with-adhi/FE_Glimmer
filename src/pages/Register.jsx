@@ -14,7 +14,6 @@ function Register() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError(null);
-
     const registrationData = {
       email,
       password,
@@ -36,8 +35,7 @@ function Register() {
       }
 
       console.log("Registration successful");
-      // Redirect to the login page
-      navigate("/");
+      navigate("/"); // Redirect to login
     } catch (error) {
       console.error("Error during registration:", error.message);
       setError(error.message);
@@ -45,55 +43,86 @@ function Register() {
   };
 
   return (
-    <div style={{ maxWidth: "400px", margin: "50px auto" }}>
-      <form onSubmit={handleSubmit}>
-        <h2>Create Account</h2>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email"
-          required
-          style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
-        />
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Password"
-          required
-          style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
-        />
-        <input
-          type="text"
-          value={firstName}
-          onChange={(e) => setFirstName(e.target.value)}
-          placeholder="First Name"
-          required
-          style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
-        />
-        <input
-          type="date"
-          value={dateOfBirth}
-          onChange={(e) => setDateOfBirth(e.target.value)}
-          placeholder="Date of Birth"
-          required
-          style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
-        />
-        <input
-          type="text"
-          value={gender}
-          onChange={(e) => setGender(e.target.value)}
-          placeholder="Gender"
-          required
-          style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
-        />
-        {error && <p style={{ color: "red" }}>{error}</p>}
-        <button type="submit" style={{ width: "100%", padding: "10px" }}>
+    <div className="auth-container">
+      <h2 className="auth-title">Create Account</h2>
+      <form onSubmit={handleSubmit} className="auth-form">
+        <div className="form-group">
+          <label className="form-label" htmlFor="name">
+            First Name
+          </label>
+          <input
+            id="name"
+            type="text"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+            placeholder="Your Name"
+            required
+            className="form-input"
+          />
+        </div>
+        <div className="form-group">
+          <label className="form-label" htmlFor="email">
+            Email
+          </label>
+          <input
+            id="email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+            required
+            className="form-input"
+          />
+        </div>
+        <div className="form-group">
+          <label className="form-label" htmlFor="password">
+            Password
+          </label>
+          <input
+            id="password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Create a password"
+            required
+            className="form-input"
+          />
+        </div>
+        <div className="form-group">
+          <label className="form-label" htmlFor="dob">
+            Date of Birth
+          </label>
+          <input
+            id="dob"
+            type="date"
+            value={dateOfBirth}
+            onChange={(e) => setDateOfBirth(e.target.value)}
+            required
+            className="form-input"
+          />
+        </div>
+        <div className="form-group">
+          <label className="form-label" htmlFor="gender">
+            Gender
+          </label>
+          <input
+            id="gender"
+            type="text"
+            value={gender}
+            onChange={(e) => setGender(e.target.value)}
+            placeholder="Gender"
+            required
+            className="form-input"
+          />
+        </div>
+
+        {error && <p className="error-message">{error}</p>}
+
+        <button type="submit" className="btn btn-primary">
           Register
         </button>
       </form>
-      <p style={{ textAlign: "center", marginTop: "15px" }}>
+      <p className="auth-switch">
         Already have an account? <Link to="/">Login</Link>
       </p>
     </div>
